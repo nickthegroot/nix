@@ -1,0 +1,94 @@
+name: Bump oh-my-pi
+
+on:
+  schedule:
+    - cron: "0 16 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oh-my-pi-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check biweekly cadence
+        id: cadence
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( ($(date -u +%s) / 604800) % 2 )) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout main
+        if: steps.cadence.outputs.run == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Install nix
+        if: steps.cadence.outputs.run == 'true'
+        uses: cachix/install-nix-action@v31
+
+      - name: Configure git identity
+        if: steps.cadence.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Resolve latest oh-my-pi release
+        if: steps.cadence.outputs.run == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$(gh api repos/can1357/oh-my-pi/releases/latest --jq .tag_name)"
+          if ! printf '%s' "$tag" | grep -Eq '^[A-Za-z0-9._-]+$'; then
+            echo "unexpected release tag: $tag" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Point flake input at release
+        if: steps.cadence.outputs.run == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          sed -i "s|github:can1357/oh-my-pi/[^\"]*|github:can1357/oh-my-pi/${TAG}|" flake.nix
+
+      - name: Update lock
+        if: steps.cadence.outputs.run == 'true'
+        id: update
+        run: |
+          nix flake update oh-my-pi
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check flake
+        if: steps.update.outputs.changed == 'true'
+        run: nix flake check
+
+      - name: Commit and push to main
+        if: steps.update.outputs.changed == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          git add flake.nix flake.lock
+          if git diff --cached --quiet -- flake.nix; then
+            git commit -m "flake: update oh-my-pi lock"
+          else
+            git commit -m "flake: bump oh-my-pi to ${TAG}"
+          fi
+          git push origin HEAD:main
+
+      - name: Report updated input
+        if: steps.update.outputs.changed == 'true'
+        run: git show --stat --format='%s' HEAD

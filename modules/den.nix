@@ -10,6 +10,7 @@ in
   imports = [ inputs.den.flakeModule ];
 
   den.hosts.x86_64-linux.okabe-rintarou.users.nickthegroot = me;
+  den.hosts.x86_64-linux.urushibara-luka.users.nickthegroot = me;
   den.hosts.aarch64-darwin.kurisu-makise.users.nickthegroot = me;
   den.hosts.aarch64-darwin.hiyajou-maho.users.nickthegroot = me;
 

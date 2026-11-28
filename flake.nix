@@ -47,13 +47,19 @@
     };
 
     # Dux Linux
+    dank-qml-common = {
+      url = "github:duxlabs-dev/dux-qml-common";
+      flake = false;
+    };
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
     dank-greeter = {
       url = "github:duxlabs-dev/dux-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
@@ -62,10 +68,12 @@
     dankcalendar = {
       url = "github:duxlabs-dev/dux-calendar";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
     dfiles = {
       url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
   };
 }

@@ -1,4 +1,8 @@
 {
+  den.aspects.terminal.shell.homeManagerDarwin.programs.fish.loginShellInit = ''
+    /opt/homebrew/bin/brew shellenv fish | source
+  '';
+
   den.aspects.terminal.shell.homeManager =
     {
       pkgs,
@@ -17,9 +21,6 @@
         enable = true;
         interactiveShellInit = ''
           fish_vi_key_bindings
-        '';
-        loginShellInit = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
-          /opt/homebrew/bin/brew shellenv fish | source
         '';
         functions = {
           fish_greeting = "fortune | cowsay | lolcat";

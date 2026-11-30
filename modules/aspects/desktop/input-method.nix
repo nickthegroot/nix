@@ -1,8 +1,8 @@
 {
-  den.aspects.desktop.input-method.homeManager =
-    { pkgs, lib, ... }:
+  den.aspects.desktop.input-method.homeManagerLinux =
+    { pkgs, ... }:
     {
-      i18n.inputMethod = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      i18n.inputMethod = {
         enable = true;
         type = "fcitx5";
         fcitx5 = {

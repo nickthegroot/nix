@@ -7,10 +7,10 @@
     };
   };
 
-  den.aspects.desktop.social.homeManager =
-    { pkgs, lib, ... }:
+  den.aspects.desktop.social.homeManagerLinux =
+    { pkgs, ... }:
     {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.discord ];
+      home.packages = [ pkgs.discord ];
     };
 
   den.aspects.desktop.social.darwin.homebrew.casks = [ "discord" ];

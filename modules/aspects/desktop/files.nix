@@ -1,4 +1,4 @@
-{ den, meh, ... }:
+{ meh, ... }:
 {
   den.aspects.desktop.files.app-binds = {
     linux."${meh} + f" = {
@@ -7,20 +7,12 @@
     };
   };
 
-  den.aspects.desktop.files.homeManager =
-    {
-      inputs,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      isLinux = pkgs.stdenv.hostPlatform.isLinux;
-    in
+  den.aspects.desktop.files.homeManagerLinux =
+    { inputs, ... }:
     {
       imports = [ inputs.dfiles.homeModules.dux-files ];
 
-      programs.dux-files = lib.mkIf isLinux {
+      programs.dux-files = {
         enable = true;
         systemd.enable = true;
 
@@ -30,8 +22,6 @@
         };
       };
 
-      xdg.mimeApps.defaultApplications."inode/directory" = lib.mkIf isLinux [
-        "dev.duxlabs.files.desktop"
-      ];
+      xdg.mimeApps.defaultApplications."inode/directory" = [ "dev.duxlabs.files.desktop" ];
     };
 }

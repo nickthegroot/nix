@@ -1,11 +1,7 @@
-{
-  den.aspects.terminal.clipboard.homeManager =
-    { pkgs, ... }:
+let
+  scripts =
+    magick:
     let
-      inherit (pkgs) stdenv;
-
-      magick = "${pkgs.imagemagick}/bin/magick";
-
       usageCheck = ''
         if [ -z "$1" ]; then
           echo "Usage: clippimg <file_name>"
@@ -37,8 +33,9 @@
           ${magick} "$tmp" "$1"
         fi
       '';
-
-      darwinSave = ''
+    in
+    {
+      darwin = ''
         ${usageCheck}
         tmp=$(mktemp)
         trap 'rm -f "$tmp"' EXIT
@@ -52,7 +49,7 @@
         ${normalize}
       '';
 
-      linuxSave = ''
+      linux = ''
         ${usageCheck}
         ${isImageCheck}
         tmp=$(mktemp)
@@ -64,17 +61,32 @@
         fi
         ${normalize}
       '';
-
-      clippimg = pkgs.writeShellScriptBin "clippimg" (
-        if stdenv.hostPlatform.isDarwin then darwinSave else linuxSave
-      );
-    in
+    };
+in
+{
+  den.aspects.terminal.clipboard.homeManagerDarwin =
+    { pkgs, ... }:
     {
       home.shellAliases = {
-        "clipc" = if stdenv.hostPlatform.isDarwin then "pbcopy" else "dms cl copy";
-        "clipp" = if stdenv.hostPlatform.isDarwin then "pbpaste" else "dms cl paste";
+        clipc = "pbcopy";
+        clipp = "pbpaste";
       };
 
-      home.packages = [ clippimg ];
+      home.packages = [
+        (pkgs.writeShellScriptBin "clippimg" (scripts "${pkgs.imagemagick}/bin/magick").darwin)
+      ];
+    };
+
+  den.aspects.terminal.clipboard.homeManagerLinux =
+    { pkgs, ... }:
+    {
+      home.shellAliases = {
+        clipc = "dms cl copy";
+        clipp = "dms cl paste";
+      };
+
+      home.packages = [
+        (pkgs.writeShellScriptBin "clippimg" (scripts "${pkgs.imagemagick}/bin/magick").linux)
+      ];
     };
 }

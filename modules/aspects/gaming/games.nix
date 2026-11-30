@@ -21,10 +21,11 @@
 
   den.aspects.gaming.games.darwin.homebrew.casks = [ "steam" ];
 
-  den.aspects.gaming.games.homeManager =
-    { pkgs, lib, ... }:
+  den.aspects.gaming.games.homeManager.programs.prismlauncher.enable = true;
+
+  den.aspects.gaming.games.homeManagerLinux =
+    { pkgs, ... }:
     let
-      isLinux = pkgs.stdenv.hostPlatform.isLinux;
       heroicThemeSrc = pkgs.fetchFromGitHub {
         owner = "catppuccin";
         repo = "heroic";
@@ -33,14 +34,11 @@
       };
     in
     {
-      home.packages = lib.optionals isLinux [ pkgs.heroic ];
-      programs.prismlauncher.enable = true;
+      home.packages = [ pkgs.heroic ];
 
-      xdg.configFile = lib.mkIf isLinux {
-        "heroic/CustomThemes/catppuccin".source = heroicThemeSrc + "/themes";
-      };
+      xdg.configFile."heroic/CustomThemes/catppuccin".source = heroicThemeSrc + "/themes";
 
-      programs.mangohud = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      programs.mangohud = {
         enable = true;
         settings = {
           no_display = true; # hide hud by default (Shift_R+F12 to toggle)

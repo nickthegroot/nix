@@ -13,13 +13,6 @@
   den.aspects.terminal.emulator.homeManager =
     { pkgs, config, ... }:
     let
-      inherit (pkgs) stdenv;
-      kitty-icon = pkgs.fetchFromGitHub {
-        owner = "sodapopcan";
-        repo = "kitty-icon";
-        rev = "7496efa44f2f4615580471eebce7333459454731";
-        hash = "sha256-TWLJbIdQf1SHZQA3GfdIjWfsHZ/Dsfpq49nqCRDR16E=";
-      };
       closeTabsRight = pkgs.writeShellScript "kitty-close-tabs-right" ''
         set -euo pipefail
 
@@ -37,21 +30,14 @@
       '';
     in
     {
-      xdg.configFile."kitty/kitty.app.png".source = "${kitty-icon}/kitty.app.png";
-
       programs.kitty = {
         enable = true;
-
-        # Use brew version on darwin
-        # (nix version wrapper currently breaks aerospace tiling)
-        package = if stdenv.hostPlatform.isDarwin then null else pkgs.kitty;
 
         settings = {
           background_opacity = "0.93";
           confirm_os_window_close = 0;
           remember_window_size = false;
           shell = "${pkgs.fish}/bin/fish --login --interactive";
-          macos_show_window_title_in = "none";
 
           hide_window_decorations = "yes";
           background_blur = 10;
@@ -126,6 +112,30 @@
         icat = "kitten icat";
       };
 
+    };
+
+  # nix wrapper currently breaks aerospace tiling
+  den.aspects.terminal.emulator.homeManagerDarwin =
+    { pkgs, ... }:
+    let
+      kitty-icon = pkgs.fetchFromGitHub {
+        owner = "sodapopcan";
+        repo = "kitty-icon";
+        rev = "7496efa44f2f4615580471eebce7333459454731";
+        hash = "sha256-TWLJbIdQf1SHZQA3GfdIjWfsHZ/Dsfpq49nqCRDR16E=";
+      };
+    in
+    {
+      xdg.configFile."kitty/kitty.app.png".source = "${kitty-icon}/kitty.app.png";
+
+      programs.kitty.package = null;
+      programs.kitty.settings.macos_show_window_title_in = "none";
+    };
+
+  den.aspects.terminal.emulator.homeManagerLinux =
+    { pkgs, ... }:
+    {
+      programs.kitty.package = pkgs.kitty;
     };
 
   den.aspects.terminal.emulator.darwin.homebrew.casks = [ "kitty" ];

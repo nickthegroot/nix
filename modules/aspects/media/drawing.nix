@@ -1,11 +1,7 @@
 {
-  den.aspects.media.drawing.homeManager =
+  den.aspects.media.drawing.homeManagerLinux =
+    { pkgs, ... }:
     {
-      lib,
-      pkgs,
-      ...
-    }:
-    {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.krita ];
+      home.packages = [ pkgs.krita ];
     };
 }

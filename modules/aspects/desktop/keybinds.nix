@@ -16,12 +16,10 @@ in
 
   den.schema.user.includes = [ den.policies.app-binds-to-host ];
 
-  den.aspects.desktop.keybinds.homeManager =
+  den.aspects.desktop.keybinds.homeManagerLinux =
     { app-binds, pkgs, ... }:
     let
       inherit (pkgs) lib;
-
-      isLinux = pkgs.stdenv.hostPlatform.isLinux;
 
       hypr-app-open = pkgs.hypr-app-open;
 
@@ -131,7 +129,7 @@ in
           };
     in
     {
-      wayland.windowManager.hyprland.settings = lib.mkIf isLinux {
+      wayland.windowManager.hyprland.settings = {
         config = {
           input = {
             kb_layout = "us";

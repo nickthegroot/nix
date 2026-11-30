@@ -11,9 +11,5 @@
     };
   };
 
-  den.aspects.hardware.phone.homeManager =
-    { pkgs, lib, ... }:
-    {
-      services.kdeconnect.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
-    };
+  den.aspects.hardware.phone.homeManagerLinux.services.kdeconnect.enable = true;
 }

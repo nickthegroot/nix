@@ -1,8 +1,8 @@
 {
-  den.aspects.desktop.calculator.homeManager =
-    { pkgs, lib, ... }:
+  den.aspects.desktop.calculator.homeManagerLinux =
+    { pkgs, ... }:
     {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      home.packages = [
         pkgs.qalculate-qt
         pkgs.libqalculate
       ];

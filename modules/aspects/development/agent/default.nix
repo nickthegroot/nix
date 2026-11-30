@@ -33,23 +33,11 @@
           lib.filterAttrs (name: server: name != "*" && server.enable) config.programs.nixvim.lsp.servers
         else
           { };
-
-      ompPackage = inputs.oh-my-pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {
       imports = [ inputs.oh-my-pi.homeManagerModules.default ];
 
-      programs.omp = {
-        enable = true;
-        package =
-          if pkgs.stdenv.hostPlatform.isLinux then
-            pkgs.runCommand "omp-linux-browser" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
-              makeWrapper ${ompPackage}/bin/omp $out/bin/omp \
-                --set-default PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
-            ''
-          else
-            ompPackage;
-      };
+      programs.omp.enable = true;
 
       home = {
         file = {
@@ -74,5 +62,25 @@
           )
           ++ [ pkgs.typescript-language-server ];
       };
+    };
+
+  den.aspects.development.agent.homeManagerDarwin =
+    { inputs, pkgs, ... }:
+    {
+      programs.omp.package = inputs.oh-my-pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    };
+
+  den.aspects.development.agent.homeManagerLinux =
+    { inputs, pkgs, ... }:
+    let
+      ompPackage = inputs.oh-my-pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    {
+      programs.omp.package =
+        pkgs.runCommand "omp-linux-browser" { nativeBuildInputs = [ pkgs.makeWrapper ]; }
+          ''
+            makeWrapper ${ompPackage}/bin/omp $out/bin/omp \
+              --set-default PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
+          '';
     };
 }

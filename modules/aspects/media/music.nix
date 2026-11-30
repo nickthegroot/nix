@@ -13,7 +13,7 @@
   };
 
   den.aspects.media.music.homeManager =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     let
       youtubeMusicThemeSrc = pkgs.fetchFromGitHub {
         owner = "catppuccin";
@@ -23,12 +23,8 @@
       };
     in
     {
-      home.packages = with pkgs; [
-        pear-desktop # renamed: youtube-music
-      ];
+      home.packages = [ pkgs.pear-desktop ];
 
-      xdg.configFile = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        "YouTube Music/CustomThemes/catppuccin".source = youtubeMusicThemeSrc + "/src";
-      };
+      xdg.configFile."YouTube Music/CustomThemes/catppuccin".source = youtubeMusicThemeSrc + "/src";
     };
 }

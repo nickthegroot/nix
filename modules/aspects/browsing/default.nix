@@ -1,4 +1,3 @@
-{ den, ... }:
 {
   den.quirks.brave-extensions.description = "Brave browser extensions contributed by aspects";
 
@@ -17,32 +16,32 @@
     {
       brave-extensions,
       lib,
-      pkgs,
       ...
     }:
-    let
-      inherit (pkgs) stdenv;
-    in
     {
-      programs = {
-        brave = {
-          enable = true;
+      programs.brave = {
+        enable = true;
 
-          # Use brew version on darwin
-          package = if stdenv.hostPlatform.isDarwin then null else pkgs.brave;
-
-          extensions = lib.unique (
-            [
-              { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # Vimium (manual: ./vimium-options.json)
-              { id = "fmkadmapgofadopljbjfkapdkoienihi"; } # React Developer Tools
-              { id = "clngdbkpkpeebahjckkjfobafhncgmne"; } # Stylus (manual: https://github.com/catppuccin/userstyles/releases/download/all-userstyles-export/import.json)
-            ]
-            ++ brave-extensions
-          );
-        };
+        extensions = lib.unique (
+          [
+            { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # Vimium (manual: ./vimium-options.json)
+            { id = "fmkadmapgofadopljbjfkapdkoienihi"; } # React Developer Tools
+            { id = "clngdbkpkpeebahjckkjfobafhncgmne"; } # Stylus (manual: https://github.com/catppuccin/userstyles/releases/download/all-userstyles-export/import.json)
+          ]
+          ++ brave-extensions
+        );
       };
+    };
 
-      xdg.mimeApps.defaultApplications = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+  # homebrew cask
+  den.aspects.browsing.homeManagerDarwin.programs.brave.package = null;
+
+  den.aspects.browsing.homeManagerLinux =
+    { pkgs, ... }:
+    {
+      programs.brave.package = pkgs.brave;
+
+      xdg.mimeApps.defaultApplications = {
         "text/html" = [ "brave-browser.desktop" ];
         "application/pdf" = [ "brave-browser.desktop" ];
         "x-scheme-handler/http" = [ "brave-browser.desktop" ];

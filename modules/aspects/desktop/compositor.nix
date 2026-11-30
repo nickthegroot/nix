@@ -14,13 +14,10 @@
         environment.sessionVariables.NIXOS_OZONE_WL = "1";
       };
 
-      homeManager =
-        { lib, pkgs, ... }:
-        let
-          isLinux = pkgs.stdenv.hostPlatform.isLinux;
-        in
+      homeManagerLinux =
+        { lib, ... }:
         {
-          wayland.windowManager.hyprland = lib.mkIf isLinux {
+          wayland.windowManager.hyprland = {
             enable = true;
             configType = "lua";
 

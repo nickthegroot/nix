@@ -1,17 +1,14 @@
 {
-  den.aspects.media.players.homeManager =
+  den.aspects.media.players.homeManagerDarwin =
+    { pkgs, ... }:
     {
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      isLinux = pkgs.stdenv.hostPlatform.isLinux;
-    in
-    {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.iina ];
+      home.packages = [ pkgs.iina ];
+    };
 
-      programs.mpv = lib.mkIf isLinux {
+  den.aspects.media.players.homeManagerLinux =
+    { pkgs, ... }:
+    {
+      programs.mpv = {
         enable = true;
         defaultProfiles = [ "gpu-hq" ];
         config = {
@@ -28,10 +25,10 @@
         ];
       };
 
-      programs.imv.enable = lib.mkIf isLinux true;
-      programs.cava.enable = lib.mkIf isLinux true;
+      programs.imv.enable = true;
+      programs.cava.enable = true;
 
-      xdg.mimeApps.defaultApplications = lib.mkIf isLinux {
+      xdg.mimeApps.defaultApplications = {
         "audio/mpeg" = [ "mpv.desktop" ];
         "audio/mp3" = [ "mpv.desktop" ];
         "audio/ogg" = [ "mpv.desktop" ];

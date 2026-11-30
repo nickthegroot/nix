@@ -1,4 +1,4 @@
-{ den, meh, ... }:
+{ meh, ... }:
 {
   den.aspects.security.nixos = {
     services.gnome.gnome-keyring.enable = true;
@@ -23,7 +23,7 @@
     };
 
     homeManager =
-      { pkgs, lib, ... }:
+      { pkgs, ... }:
       let
         inherit (pkgs.unstable) proton-pass proton-pass-cli;
       in
@@ -37,23 +37,28 @@
           enable = true;
           package = proton-pass-cli;
         };
+      };
 
+    homeManagerDarwin.launchd.agents.proton-pass-agent.config.ThrottleInterval = 10;
+
+    homeManagerLinux =
+      { lib, ... }:
+      let
         # Force DBus keyring for consistent encryption key across interactive shells
         # and the systemd user service. Must match so both can open the same DB.
-        home.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-          PROTON_PASS_LINUX_KEYRING = "dbus";
-        };
+        keyring = "dbus";
+      in
+      {
+        home.sessionVariables.PROTON_PASS_LINUX_KEYRING = keyring;
 
-        systemd.user.services.proton-pass-agent = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        systemd.user.services.proton-pass-agent = {
           Unit.After = [ "dbus.service" ];
           Service = {
             Restart = lib.mkForce "always";
             RestartSec = "10";
-            Environment = [ "PROTON_PASS_LINUX_KEYRING=dbus" ];
+            Environment = [ "PROTON_PASS_LINUX_KEYRING=${keyring}" ];
           };
         };
-
-        launchd.agents.proton-pass-agent.config.ThrottleInterval = 10;
       };
   };
 }

@@ -1,10 +1,9 @@
 # Based on https://skiletro.com/posts/2025-06-20-vr-plus-nixos-plus-nvidia/
 {
   den.aspects.gaming.vr = {
-    homeManager =
+    homeManagerLinux =
       {
         config,
-        lib,
         pkgs,
         ...
       }:
@@ -12,7 +11,7 @@
         steam = "${config.xdg.dataHome}/Steam";
       in
       {
-        xdg.configFile."openvr/openvrpaths.vrpath" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        xdg.configFile."openvr/openvrpaths.vrpath" = {
           text = builtins.toJSON {
             version = 1;
             jsonid = "vrpathreg";

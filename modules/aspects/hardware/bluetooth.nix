@@ -4,9 +4,9 @@
     hardware.bluetooth.enable = true;
   };
 
-  den.aspects.hardware.bluetooth.homeManager =
-    { pkgs, lib, ... }:
+  den.aspects.hardware.bluetooth.homeManagerLinux =
+    { pkgs, ... }:
     {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.bluetui ];
+      home.packages = [ pkgs.bluetui ];
     };
 }

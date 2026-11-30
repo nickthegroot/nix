@@ -1,9 +1,7 @@
 {
   den.aspects.media.reading.homeManager =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     {
-      programs.calibre.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
-
       # TODO: repackage such that can auto-add as calibre plugin
       # See: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=fanficfare
       home.packages = with pkgs; [
@@ -21,4 +19,6 @@
         ))
       ];
     };
+
+  den.aspects.media.reading.homeManagerLinux.programs.calibre.enable = true;
 }

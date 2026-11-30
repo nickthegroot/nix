@@ -12,9 +12,6 @@
       }:
       {
         programs.anki = {
-          # https://github.com/NixOS/nixpkgs/issues/514179
-          # On darwin, the Homebrew cask is installed here.
-          enable = !pkgs.stdenv.hostPlatform.isDarwin;
           addons = with pkgs; [
             (ankiAddons.anki-connect.withConfig {
               config.webCorsOriginList = [
@@ -33,6 +30,8 @@
           };
         };
       };
+
+    homeManagerLinux.programs.anki.enable = true;
   };
 
   den.aspects.education.language.darwin.homebrew.casks = [ "anki" ];

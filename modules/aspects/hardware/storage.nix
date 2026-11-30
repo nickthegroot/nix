@@ -6,9 +6,5 @@
       environment.systemPackages = [ pkgs.gparted ];
     };
 
-  den.aspects.hardware.storage.homeManager =
-    { pkgs, lib, ... }:
-    {
-      services.udiskie.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
-    };
+  den.aspects.hardware.storage.homeManagerLinux.services.udiskie.enable = true;
 }

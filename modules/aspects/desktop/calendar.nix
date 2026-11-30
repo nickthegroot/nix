@@ -11,17 +11,12 @@
     };
   };
 
-  den.aspects.desktop.calendar.homeManager =
-    {
-      inputs,
-      lib,
-      pkgs,
-      ...
-    }:
+  den.aspects.desktop.calendar.homeManagerLinux =
+    { inputs, ... }:
     {
       imports = [ inputs.dankcalendar.homeModules.default ];
 
-      programs.dank-calendar = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      programs.dank-calendar = {
         enable = true;
         systemd.enable = true;
       };

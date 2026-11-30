@@ -1,10 +1,7 @@
 {
   den.aspects.okabe-rintarou.encryption.nixos = {
-    boot.initrd.systemd.enable = true;
-
     boot.initrd.luks.devices.root = {
       device = "/dev/nvme0n1p2";
-      preLVM = true;
       crypttabExtraOpts = [ "tpm2-device=auto" ];
     };
 

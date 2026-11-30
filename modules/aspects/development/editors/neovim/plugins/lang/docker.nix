@@ -8,7 +8,7 @@
 
         linters = {
           hadolint = {
-            cmd = "${pkgs.hadolint}/bin/hadolint";
+            cmd = "${pkgs.unstable.hadolint}/bin/hadolint";
           };
         };
       };

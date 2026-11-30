@@ -1,21 +1,17 @@
 {
   stdenv,
-  python3,
   python3Packages,
   installShellFiles,
 }:
 
 let
-  pythonEnv = python3.withPackages (p: [ p.huggingface-hub ]);
+  huggingface-hub = python3Packages.huggingface-hub;
 in
 stdenv.mkDerivation {
   pname = "hf";
-  version = python3Packages.huggingface-hub.version;
+  version = huggingface-hub.version;
 
-  nativeBuildInputs = [
-    installShellFiles
-    pythonEnv
-  ];
+  nativeBuildInputs = [ installShellFiles ];
 
   dontUnpack = true;
 
@@ -23,16 +19,12 @@ stdenv.mkDerivation {
     runHook preInstall
 
     mkdir -p $out/bin
-    ln -s ${python3Packages.huggingface-hub}/bin/hf $out/bin/hf
-
-    hfCompletion() {
-      python3 -c "from typer.completion import get_completion_script; print(get_completion_script(prog_name='hf', complete_var='_HF_COMPLETE', shell='$1'))"
-    }
+    ln -s ${huggingface-hub}/bin/hf $out/bin/hf
 
     installShellCompletion --cmd hf \
-      --bash <(hfCompletion bash) \
-      --fish <(hfCompletion fish) \
-      --zsh <(hfCompletion zsh)
+      --bash <(_HF_COMPLETE=bash_source ${huggingface-hub}/bin/hf) \
+      --fish <(_HF_COMPLETE=fish_source ${huggingface-hub}/bin/hf) \
+      --zsh <(_HF_COMPLETE=zsh_source ${huggingface-hub}/bin/hf)
 
     runHook postInstall
   '';
@@ -40,6 +32,6 @@ stdenv.mkDerivation {
   meta = {
     description = "Hugging Face Hub CLI";
     mainProgram = "hf";
-    license = python3Packages.huggingface-hub.meta.license;
+    license = huggingface-hub.meta.license;
   };
 }

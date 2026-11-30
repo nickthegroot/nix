@@ -30,7 +30,7 @@
     };
 
     lsp.servers = {
-      tsgo = {
+      tsc = {
         enable = true;
         config.settings = {
           "js/ts.preferences.importModuleSpecifier" = "non-relative";

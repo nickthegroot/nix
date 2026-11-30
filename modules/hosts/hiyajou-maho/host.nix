@@ -68,5 +68,6 @@
     den.aspects.terminal
     den.aspects.browsing
     den.aspects.networking
+    den.aspects.media.music
   ];
 }

@@ -1,8 +1,8 @@
 {
   den.aspects.media.reading.homeManager =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     {
-      programs.calibre.enable = true;
+      programs.calibre.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
 
       # TODO: repackage such that can auto-add as calibre plugin
       # See: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=fanficfare

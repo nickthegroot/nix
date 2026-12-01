@@ -55,7 +55,6 @@
           Unit.After = [ "dbus.service" ];
           Service = {
             Restart = lib.mkForce "always";
-            RestartSec = "10";
             Environment = [ "PROTON_PASS_LINUX_KEYRING=${keyring}" ];
           };
         };

@@ -12,6 +12,7 @@
       }:
       {
         programs.anki = {
+          enable = true;
           addons = with pkgs; [
             (ankiAddons.anki-connect.withConfig {
               config.webCorsOriginList = [
@@ -31,8 +32,31 @@
         };
       };
 
-    homeManagerLinux.programs.anki.enable = true;
-  };
+    # pkgs.anki ships no macOS bundle; home.file avoids a second bin/anki
+    # colliding with anki-with-addons in home.packages
+    homeManagerDarwin =
+      { config, pkgs, ... }:
+      let
+        launcher = pkgs.writeShellScript "anki" ''
+          exec ${config.home.profileDirectory}/bin/anki "$@"
+        '';
+        ankiApp = pkgs.stdenv.mkDerivation {
+          pname = "anki-app";
+          inherit (pkgs.anki) version;
 
-  den.aspects.education.language.darwin.homebrew.casks = [ "anki" ];
+          nativeBuildInputs = [ pkgs.desktopToDarwinBundle ];
+
+          dontUnpack = true;
+
+          installPhase = ''
+            mkdir -p $out/bin $out/share
+            install -m 755 ${launcher} $out/bin/anki
+            cp -r ${pkgs.anki}/share/applications ${pkgs.anki}/share/icons $out/share/
+          '';
+        };
+      in
+      {
+        home.file."Applications/Anki.app".source = "${ankiApp}/Applications/Anki.app";
+      };
+  };
 }

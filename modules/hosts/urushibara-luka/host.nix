@@ -22,6 +22,7 @@
     den.aspects.urushibara-luka.hardware
     den.aspects.urushibara-luka.hardware-configuration
     den.aspects.urushibara-luka.desktop
+    den.aspects.urushibara-luka.remote
     den.aspects.urushibara-luka.steam
   ];
 }

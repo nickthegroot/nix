@@ -56,6 +56,7 @@
     den.aspects.education.language
     den.aspects.desktop
     den.aspects.desktop.calendar
+    den.aspects.desktop.wallpapers
     den.aspects.development
     den.aspects.development.agent
     den.aspects.development.api

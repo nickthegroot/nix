@@ -12,6 +12,8 @@
 
           programs.dms-greeter.enable = lib.mkForce false;
 
+          services.logind.settings.Login.HandlePowerKey = "suspend";
+
           services.greetd = {
             enable = true;
             settings = {

@@ -1,6 +1,6 @@
 {
   den.aspects.desktop.compositor =
-    { host, inputs, ... }:
+    { host, ... }:
     {
       nixos =
         { config, lib, ... }:
@@ -12,10 +12,9 @@
           ) (lib.attrByPath [ "monitor" ] [ ] hyprlandSettings);
         in
         {
-          imports = [ inputs.dank-greeter.nixosModules.default ];
           programs.hyprland.enable = true;
           security.pam.services.greetd.enableGnomeKeyring = true;
-          programs.dms-greeter = {
+          services.displayManager.dux-greeter = {
             enable = true;
             compositor.name = "hyprland";
             compositor.customConfig = greeterMonitorConfig;

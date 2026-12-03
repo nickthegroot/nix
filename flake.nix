@@ -13,8 +13,7 @@
     };
 
     darwin = {
-      # TODO: migrate to release-26.11 once released
-      url = "github:nix-darwin/nix-darwin";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -40,13 +39,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     nixvim = {
-      # TODO: migrate to release-26.11 once released
-      url = "github:nix-community/nixvim";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     catppuccin = {
-      # TODO: migrate to release-26.11 once released
-      url = "github:catppuccin/nix";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
@@ -55,33 +52,9 @@
     };
 
     # Dux Linux
-    dank-qml-common = {
-      url = "github:duxlabs-dev/dux-qml-common";
-      flake = false;
-    };
-    dms = {
-      url = "github:duxlabs-dev/dux-shell/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dank-qml-common.follows = "dank-qml-common";
-    };
-    dank-greeter = {
-      url = "github:duxlabs-dev/dux-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dank-qml-common.follows = "dank-qml-common";
-    };
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    dankcalendar = {
-      url = "github:duxlabs-dev/dux-calendar";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dank-qml-common.follows = "dank-qml-common";
-    };
-    dfiles = {
-      url = "github:duxlabs-dev/dux-files";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dank-qml-common.follows = "dank-qml-common";
     };
   };
 }

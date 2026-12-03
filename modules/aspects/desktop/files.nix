@@ -7,21 +7,17 @@
     };
   };
 
-  den.aspects.desktop.files.homeManagerLinux =
-    { inputs, ... }:
-    {
-      imports = [ inputs.dfiles.homeModules.dux-files ];
-
-      programs.dux-files = {
-        enable = true;
-        systemd.enable = true;
-
-        portal = {
-          enable = true;
-          preferred = true;
-        };
-      };
-
-      xdg.mimeApps.defaultApplications."inode/directory" = [ "dev.duxlabs.files.desktop" ];
+  den.aspects.desktop.files.nixos = {
+    programs.dux-files = {
+      enable = true;
+      systemd.enable = true;
+      portal.enable = true;
     };
+
+    xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
+  };
+
+  den.aspects.desktop.files.homeManagerLinux.xdg.mimeApps.defaultApplications."inode/directory" = [
+    "dev.duxlabs.files.desktop"
+  ];
 }

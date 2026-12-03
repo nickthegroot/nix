@@ -11,16 +11,12 @@
     };
   };
 
-  den.aspects.desktop.calendar.homeManagerLinux =
-    { inputs, ... }:
-    {
-      imports = [ inputs.dankcalendar.homeModules.default ];
-
-      programs.dank-calendar = {
-        enable = true;
-        systemd.enable = true;
-      };
+  den.aspects.desktop.calendar.nixos = {
+    programs.dux-calendar = {
+      enable = true;
+      systemd.enable = true;
     };
+  };
 
   den.aspects.desktop.calendar.darwin.homebrew.casks = [ "notion-calendar" ];
 }

@@ -23,6 +23,8 @@
           # Linux 7.0 adds the sysfb_efi quirk for the Deck's software-rotated 1280x800 EFI mode.
           boot.kernelPackages = pkgs.linuxPackages_latest;
           boot.kernelModules = [ "kvm-amd" ];
+
+          services.logind.settings.Login.HandlePowerKey = "suspend";
         };
     };
 }

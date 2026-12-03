@@ -2,17 +2,27 @@
   den.aspects.desktop.compositor =
     { host, inputs, ... }:
     {
-      nixos = {
-        imports = [ inputs.dank-greeter.nixosModules.default ];
-        programs.hyprland.enable = true;
-        security.pam.services.greetd.enableGnomeKeyring = true;
-        programs.dms-greeter = {
-          enable = true;
-          compositor.name = "hyprland";
-          configHome = "/home/${builtins.head (builtins.attrNames host.users)}";
+      nixos =
+        { config, lib, ... }:
+        let
+          userName = builtins.head (builtins.attrNames host.users);
+          hyprlandSettings = config.home-manager.users.${userName}.wayland.windowManager.hyprland.settings;
+          greeterMonitorConfig = lib.concatMapStrings (
+            monitor: "hl.monitor(${lib.generators.toLua { } monitor})\n"
+          ) (lib.attrByPath [ "monitor" ] [ ] hyprlandSettings);
+        in
+        {
+          imports = [ inputs.dank-greeter.nixosModules.default ];
+          programs.hyprland.enable = true;
+          security.pam.services.greetd.enableGnomeKeyring = true;
+          programs.dms-greeter = {
+            enable = true;
+            compositor.name = "hyprland";
+            compositor.customConfig = greeterMonitorConfig;
+            configHome = "/home/${userName}";
+          };
+          environment.sessionVariables.NIXOS_OZONE_WL = "1";
         };
-        environment.sessionVariables.NIXOS_OZONE_WL = "1";
-      };
 
       homeManagerLinux =
         { lib, ... }:

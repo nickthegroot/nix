@@ -35,7 +35,7 @@
     };
 
     oh-my-pi = {
-      url = "github:can1357/oh-my-pi/v19.2.1";
+      url = "github:can1357/oh-my-pi/v19.4.5";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     nixvim = {

@@ -70,5 +70,6 @@
     den.aspects.browsing
     den.aspects.networking
     den.aspects.media.music
+    den.aspects.gaming.games
   ];
 }

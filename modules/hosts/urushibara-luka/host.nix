@@ -10,6 +10,7 @@
     den.aspects.desktop.files
     den.aspects.desktop.wallpapers
     den.aspects.development
+    den.aspects.development.agent
     den.aspects.development.runtimes
     den.aspects.terminal
     den.aspects.browsing

@@ -3,7 +3,6 @@
     {
       config,
       lib,
-      inputs,
       pkgs,
       ...
     }:
@@ -35,10 +34,6 @@
           { };
     in
     {
-      imports = [ inputs.oh-my-pi.homeManagerModules.default ];
-
-      programs.omp.enable = true;
-
       home = {
         file = {
           ".omp/agent/AGENTS.md".source = ./AGENTS.md;
@@ -52,35 +47,17 @@
           gcmai = "omp --print --no-session '/skill:commit Generate and create a commit from ONLY the staged changes (git diff --cached). Never stage files (no git add).'";
         };
 
+        packages = [
+          pkgs.omp
+        ]
         # omp registers a language server only when its binary resolves on $PATH, so mirror nixvim's packages
-        # Add typescript-language-server for dual projects, where otherwise nothing is activated
-        packages =
-          lib.unique (
-            lib.filter (package: package != null) (
-              lib.mapAttrsToList (_: server: server.package) enabledLspServers
-            )
+        ++ lib.unique (
+          lib.filter (package: package != null) (
+            lib.mapAttrsToList (_: server: server.package) enabledLspServers
           )
-          ++ [ pkgs.typescript-language-server ];
+        )
+        # Add typescript-language-server for dual projects, where otherwise nothing is activated
+        ++ [ pkgs.typescript-language-server ];
       };
-    };
-
-  den.aspects.development.agent.homeManagerDarwin =
-    { inputs, pkgs, ... }:
-    {
-      programs.omp.package = inputs.oh-my-pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    };
-
-  den.aspects.development.agent.homeManagerLinux =
-    { inputs, pkgs, ... }:
-    let
-      ompPackage = inputs.oh-my-pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in
-    {
-      programs.omp.package =
-        pkgs.runCommand "omp-linux-browser" { nativeBuildInputs = [ pkgs.makeWrapper ]; }
-          ''
-            makeWrapper ${ompPackage}/bin/omp $out/bin/omp \
-              --set-default PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
-          '';
     };
 }

@@ -34,10 +34,6 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    oh-my-pi = {
-      url = "github:can1357/oh-my-pi/v19.4.5";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     nixvim = {
       url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -10,6 +10,9 @@
           greeterMonitorConfig = lib.concatMapStrings (
             monitor: "hl.monitor(${lib.generators.toLua { } monitor})\n"
           ) (lib.attrByPath [ "monitor" ] [ ] hyprlandSettings);
+          greeterInputConfig = lib.optionalString (hyprlandSettings ? config.input) ''
+            hl.config({ input = ${lib.generators.toLua { } hyprlandSettings.config.input} })
+          '';
         in
         {
           programs.hyprland.enable = true;
@@ -17,7 +20,7 @@
           services.displayManager.dux-greeter = {
             enable = true;
             compositor.name = "hyprland";
-            compositor.customConfig = greeterMonitorConfig;
+            compositor.customConfig = greeterMonitorConfig + greeterInputConfig;
             configHome = "/home/${userName}";
           };
           environment.sessionVariables.NIXOS_OZONE_WL = "1";

@@ -59,6 +59,7 @@
     den.aspects.desktop.wallpapers
     den.aspects.development
     den.aspects.development.agent
+    den.aspects.development.agent.claude-code
     den.aspects.development.api
     den.aspects.development.cloud
     den.aspects.development.containers

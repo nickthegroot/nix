@@ -1,6 +1,6 @@
 {
   den.aspects.base.locale.os = {
-    time.timeZone = "America/Los_Angeles";
+    time.timeZone = "Asia/Tokyo";
   };
 
   den.aspects.base.locale.nixos.i18n = {

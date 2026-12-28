@@ -6,7 +6,6 @@
     den.aspects.notes
     den.aspects.media
     den.aspects.security.credentials
-    den.aspects.education.language
   ];
 
   den.aspects.nickthegroot.user.description = "Nick DeGroot";

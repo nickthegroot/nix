@@ -46,6 +46,7 @@
     den.aspects.os.darwin
     den.aspects.gaming
     den.aspects.networking.protonvpn
+    den.aspects.education
     den.aspects.education.language
     den.aspects.desktop
     den.aspects.desktop.calendar

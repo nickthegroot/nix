@@ -1,20 +1,22 @@
 {
   den.aspects.education.language = {
     brave-extensions = [
+      # To additionally install (manual-only)
+      # https://github.com/stephenmk/yomitan-jlpt-vocab/releases/latest
+      # https://drive.google.com/drive/u/1/folders/16frMMOiqCtO-1cscRdjxuO5gUn_GmqVe
+      # https://raw.githubusercontent.com/catppuccin/yomitan/refs/heads/main/themes/mocha/mauve.css
       { id = "likgccmbimhjbgkjambclfkhldnlhbnn"; } # Yomitan (Popup Dictionary)
     ];
 
     homeManager =
       {
-        config,
         pkgs,
         ...
       }:
       {
         programs.anki = {
-          enable = true;
-          addons = with pkgs; [
-            (ankiAddons.anki-connect.withConfig {
+          addons = with pkgs.ankiAddons; [
+            (anki-connect.withConfig {
               config.webCorsOriginList = [
                 "chrome-extension://likgccmbimhjbgkjambclfkhldnlhbnn"
                 "https://mokuro.home.nickthegroot.com"
@@ -22,41 +24,8 @@
             })
           ];
 
-          profiles."User 1".sync = {
-            url = "https://anki-sync.home.nickthegroot.com";
-            username = "nickthegroot";
-            # TODO: use agenix to manage secrets
-            # For now, just create the key file manually
-            keyFile = "${config.xdg.configHome}/anki/key.txt";
-          };
         };
       };
 
-    # pkgs.anki ships no macOS bundle; home.file avoids a second bin/anki
-    # colliding with anki-with-addons in home.packages
-    homeManagerDarwin =
-      { config, pkgs, ... }:
-      let
-        launcher = pkgs.writeShellScript "anki" ''
-          exec ${config.home.profileDirectory}/bin/anki "$@"
-        '';
-        ankiApp = pkgs.stdenv.mkDerivation {
-          pname = "anki-app";
-          inherit (pkgs.anki) version;
-
-          nativeBuildInputs = [ pkgs.desktopToDarwinBundle ];
-
-          dontUnpack = true;
-
-          installPhase = ''
-            mkdir -p $out/bin $out/share
-            install -m 755 ${launcher} $out/bin/anki
-            cp -r ${pkgs.anki}/share/applications ${pkgs.anki}/share/icons $out/share/
-          '';
-        };
-      in
-      {
-        home.file."Applications/Anki.app".source = "${ankiApp}/Applications/Anki.app";
-      };
   };
 }

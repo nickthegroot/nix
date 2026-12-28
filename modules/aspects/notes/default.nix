@@ -1,14 +1,8 @@
 {
   den.aspects.notes.homeManager =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     let
-      daily = pkgs.writeShellScriptBin "daily" ''
-        #!/bin/bash
-        file="$HOME/Notes/daily/$(date "+%Y/%m/%Y-%m-%d.md")"
-        mkdir -p "$(dirname "$file")"
-        $EDITOR "$file"
-      '';
-      quicknote = pkgs.writeShellScriptBin "quicknote" ''
+      note = pkgs.writeShellScriptBin "note" ''
         #!/bin/bash
         arg="''${1:-}"
         if [[ "$arg" == */ ]]; then
@@ -20,74 +14,26 @@
           [ "$folder" = "." ] && folder=""
         fi
         [ -z "$name" ] && name="$(date +%H%M)"
+        if [[ "$name" =~ \.[A-Za-z][A-Za-z0-9]*$ ]]; then
+          filename="$name"
+        else
+          filename="$(date +%Y%m%d)-$name.md"
+        fi
         mkdir -p "$HOME/Notes/$folder"
-        $EDITOR "$HOME/Notes/''${folder:+$folder/}$(date +%Y%m%d)-$name.md"
+        $EDITOR "$HOME/Notes/''${folder:+$folder/}$filename"
       '';
-      scratchpad = pkgs.writeShellScriptBin "scratchpad" ''
-        #!/bin/bash
-        $EDITOR $(mktemp -t scratchpad).md
+      noted = pkgs.writeShellScriptBin "noted" ''
+        ${note} "daily/$(date "+%Y/%m/%Y-%m-%d.md")"
+      '';
+      notes = pkgs.writeShellScriptBin "notes" ''
+        ${note} "scratchpad/$(date "+%Y/%m/%Y-%m-%d.md")"
       '';
     in
     {
       home.packages = [
-        daily
-        quicknote
-        scratchpad
+        note
+        noted
+        notes
       ];
-
-      programs.obsidian = {
-        enable = true;
-        cli.enable = true;
-        vaults.Notes.enable = true;
-
-        defaultSettings = {
-          app.vimMode = true;
-
-          corePlugins = [
-            "audio-recorder"
-            "backlink"
-            "bases"
-            "bookmarks"
-            "canvas"
-            "command-palette"
-            {
-              name = "daily-notes";
-              enable = true;
-              settings = {
-                format = "YYYY/MM/YYYY-MM-DD";
-                folder = "daily";
-              };
-            }
-            "editor-status"
-            "file-explorer"
-            "file-recovery"
-            "footnotes"
-            "global-search"
-            "graph"
-            "markdown-importer"
-            "note-composer"
-            "outgoing-link"
-            "outline"
-            "page-preview"
-            "properties"
-            "random-note"
-            "slash-command"
-            "slides"
-            "switcher"
-            "tag-pane"
-            "templates"
-            "webviewer"
-            "word-count"
-            "workspaces"
-            "zk-prefixer"
-          ];
-
-          appearance = {
-            theme = "obsidian";
-            textFontFamily = builtins.elemAt config.fonts.fontconfig.defaultFonts.sansSerif 0;
-            monospaceFontFamily = builtins.elemAt config.fonts.fontconfig.defaultFonts.monospace 0;
-          };
-        };
-      };
     };
 }
